@@ -10,6 +10,7 @@ name = "pyrothermel"
 version = "0.1.5"
 description = "Python bindings and API for Behave extended Rothermel fire models"
 readme = "README.md"
+requires-python = ">=3.8"
 authors = [
     { name = "Johnathan Tenny", email = "jt893@nau.edu" }
 ]

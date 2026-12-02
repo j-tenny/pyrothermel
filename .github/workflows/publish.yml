@@ -25,8 +25,8 @@ jobs:
       - name: Build and test wheels
         uses: pypa/cibuildwheel@v2.22.0
         env:
-          # Skip 32-bit Windows and PyPy
-          CIBW_SKIP: "*-win32 pp*"
+          # Skip Python 3.6, 3.7, 32-bit Windows, and PyPy
+          CIBW_SKIP: "cp36-* cp37-* *-win32 pp*"
           # Build both Apple Silicon and Intel wheels on macOS
           CIBW_ARCHS_MACOS: "x86_64 arm64"
           # Run the test suite on each built wheel
