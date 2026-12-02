@@ -369,6 +369,16 @@ double Crown::getCrownFlameLength(LengthUnits::LengthUnitsEnum flameLengthUnits)
     return LengthUnits::fromBaseUnits(crownFlameLength_, flameLengthUnits);
 }
 
+double Crown::getTransitionRatio() const
+{
+    return crownFireTransitionRatio_;               // Crown fire transition ratio
+}
+
+double Crown::getActiveRatio() const
+{
+    return crownFireActiveRatio_;                   // Crown fire active ratio
+}
+
 FireType::FireTypeEnum Crown::getFireType() const
 {
     return fireType_;
@@ -1051,4 +1061,18 @@ double Crown::getCanopyBulkDensity(DensityUnits::DensityUnitsEnum canopyBulkDens
 double Crown::getMoistureFoliar(FractionUnits::FractionUnitsEnum moistureUnits) const
 {
     return crownInputs_.getMoistureFoliar(moistureUnits);
+}
+
+std::string Crown::getFireTypeStr() const
+{
+    FireType::FireTypeEnum fireType = getFireType();
+
+    switch (fireType)
+    {
+        case FireType::Surface: return "surface";
+        case FireType::Crowning: return "crowning";
+        case FireType::Torching: return "torching";
+        case FireType::ConditionalCrownFire: return "conditional_crown_fire";
+    }
+    return "unknown";
 }

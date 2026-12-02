@@ -469,7 +469,7 @@ class UnitsPreset:
     def metric(cls):
         """
         units.AreaUnits.SquareMeters, units.BasalAreaUnits.SquareMetersPerHectare, units.LengthUnits.Meters,
-         units.LoadingUnits.KilogramsPerSquareMeter, units.SurfaceAreaToVolumeUnits.SquareMetersOverCubicMeters,
+         units.LoadingUnits.KilogramsPerSquareMeter, units.SurfaceAreaToVolumeUnits.SquareCentimetersOverCubicCentimeters,
          units.PressureUnits.KiloPascal, units.SpeedUnits.KilometersPerHour, units.SpeedUnits.KilometersPerHour,
          units.FractionUnits.Fraction, units.SlopeUnits.Degrees, units.DensityUnits.KilogramsPerCubicMeter,
          units.HeatOfCombustionUnits.KilojoulesPerKilogram, units.HeatSinkUnits.KilojoulesPerCubicMeter,
@@ -613,9 +613,9 @@ class FuelModel:
             fuel_load_hundred_hour (float): Fuel load for hundred-hour interval. Default units are kg/m^2 for metric or tons/ac for US.
             fuel_load_live_herbaceous (float): Live herbaceous fuel load. Default units are kg/m^2 for metric or tons/ac for US.
             fuel_load_live_woody (float): Live woody fuel load. Default units are kg/m^2 for metric or tons/ac for US.
-            savr_one_hour (float): Surface area-to-volume ratio for one-hour fuels. Default units are m^2/m^3 for metric or ft^2/ft^3 for US.
-            savr_live_herbaceous (float): Surface area-to-volume ratio for live herbaceous fuels. Default units are m^2/m^3 for metric or ft^2/ft^3 for US.
-            savr_live_woody (float): Surface area-to-volume ratio for live woody fuels. Default units are m^2/m^3 for metric or ft^2/ft^3 for US.
+            savr_one_hour (float): Surface area-to-volume ratio for one-hour fuels. Default units are cm^2/cm^3 for metric or ft^2/ft^3 for US.
+            savr_live_herbaceous (float): Surface area-to-volume ratio for live herbaceous fuels. Default units are cm^2/cm^3 for metric or ft^2/ft^3 for US.
+            savr_live_woody (float): Surface area-to-volume ratio for live woody fuels. Default units are cm^2/cm^3 for metric or ft^2/ft^3 for US.
             is_dynamic (bool): Indicates if the model is dynamic.
         """
 
