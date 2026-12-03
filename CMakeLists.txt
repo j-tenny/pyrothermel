@@ -7,10 +7,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Behave source files
 file(GLOB_RECURSE BEHAVE_SOURCES CONFIGURE_DEPENDS "src/behave/*.cpp")
+list(FILTER BEHAVE_SOURCES EXCLUDE REGEX "client\\.cpp$")
 file(GLOB_RECURSE BEHAVE_HEADERS CONFIGURE_DEPENDS "src/behave/*.h")
 
-# Add pybind11 subdirectory if bundled (optional, prefer find_package otherwise)
-add_subdirectory(pybind11)
+# Prefer installed pybind11 (e.g. from build-system.requires), fall back to bundled copy
+find_package(pybind11 CONFIG QUIET)
+if(NOT pybind11_FOUND)
+    add_subdirectory(pybind11)
+endif()
 
 # Add the bindings
 pybind11_add_module(pyrothermel_bindings

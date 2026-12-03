@@ -32,6 +32,7 @@
 #ifndef CANOPY_COEFFICIENT_TABLE_H
 #define CANOPY_COEFFICIENT_TABLE_H
 
+#include <string>
 #include <vector>
 
 using std::vector;
@@ -39,7 +40,7 @@ using std::vector;
 struct CanopyCoefficientTableRecord
 {
     int   indexNumber_;                                 /* Spe FVS Index No.            */
-    char crownCode_[10];                             /* Crown Code,                  */
+    std::string crownCode_;                             /* Crown Code,                  */
     double coefficientA_;                                  /* Large tree coefficients      */
     double coefficientB_;
     double coefficientR_;                                  /* Small tree coefficients      */

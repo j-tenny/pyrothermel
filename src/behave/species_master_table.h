@@ -9,6 +9,7 @@
 #include "canopy_coefficient_table.h"
 #include "mortality_equation_table.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
