@@ -20,6 +20,10 @@ pybind11_add_module(pyrothermel_bindings
 
 target_include_directories(pyrothermel_bindings PRIVATE src/behave)
 
+if(MSVC)
+    target_compile_definitions(pyrothermel_bindings PRIVATE _USE_MATH_DEFINES)
+endif()
+
 install(TARGETS pyrothermel_bindings DESTINATION pyrothermel)
 
 #set_target_properties(pyrothermel_bindings PROPERTIES
